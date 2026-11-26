@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Восстающий Прометей · Оглавление перевода</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f7f5ef;
+    color: #2b2a26;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .wrap {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 0 20px 90px;
+  }
+  .head {
+    padding: 24px 0 18px;
+    border-bottom: 1px solid #e3dfd4;
+    margin-bottom: 22px;
+  }
+  .head-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #7a5c00;
+    background: #fbf1cf;
+    border: 1px solid #d8b43e;
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+  .sub {
+    font-size: 11px;
+    color: #8a8676;
+    margin-left: 8px;
+  }
+  .pill {
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 20px;
+    cursor: pointer;
+    border: 1px solid #cfcabb;
+    background: transparent;
+    color: #6a6657;
+    white-space: nowrap;
+  }
+  .pill:hover { border-color: #2b2a26; }
+  .pill.on { background: #2b2a26; color: #f7f5ef; border-color: #2b2a26; }
+
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 26px;
+    margin: 12px 0 4px;
+    line-height: 1.25;
+  }
+  .en-title {
+    font-size: 13.5px;
+    color: #8a8676;
+    font-style: italic;
+  }
+  .progress-bar {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #6a6657;
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .toc-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 16px;
+    background: #fbf9f3;
+    border: 1px solid #e3dfd4;
+    border-left: 3px solid #c8a01a;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #2b2a26;
+    transition: background-color .15s ease, border-color .15s ease, opacity .2s ease;
+  }
+  .toc-link:hover {
+    background: #fdf6dc;
+    border-color: #c8a01a;
+  }
+  .toc-link.is-pending {
+    opacity: .52;
+    border-left-color: #cfcabb;
+    pointer-events: none;
+    cursor: default;
+  }
+
+  .ch-main {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .ch-num {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6a6657;
+    background: #ece8de;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .toc-link:not(.is-pending) .ch-num {
+    background: #fbf1cf;
+    color: #7a5c00;
+    border: 1px solid #d8b43e;
+  }
+  .ch-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ch-ru {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16.5px;
+    line-height: 1.35;
+  }
+  .ch-note {
+    font-size: 12px;
+    color: #8a8676;
+  }
+
+  .status {
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    border: 1px solid #d8b43e;
+    background: #fbf1cf;
+    color: #7a5c00;
+  }
+  .toc-link.is-pending .status {
+    border-color: #cfcabb;
+    background: transparent;
+    color: #8a8676;
+  }
+
+  /* Dark Theme — идентична стилю глав */
+  body.dark { background: #161614; color: #e8e4d9; }
+  body.dark .head { border-bottom-color: #2c2b26; }
+  body.dark .badge { color: #f3d06b; background: #2c240d; border-color: #6e5717; }
+  body.dark .sub, body.dark .en-title, body.dark .ch-note { color: #9c9785; }
+  body.dark .progress-bar { color: #b8b2a0; }
+  body.dark .pill { border-color: #3c3a33; color: #b8b2a0; }
+  body.dark .pill:hover { border-color: #e8e4d9; }
+  body.dark .pill.on { background: #e8e4d9; color: #161614; border-color: #e8e4d9; }
+
+  body.dark .toc-link {
+    background: #1d1c18;
+    border-color: #2e2c26;
+    border-left-color: #b8860b;
+    color: #ece8dc;
+  }
+  body.dark .toc-link:hover {
+    background: #252113;
+    border-color: #c8a01a;
+  }
+  body.dark .toc-link.is-pending {
+    border-left-color: #3c3a33;
+  }
+  body.dark .ch-num {
+    background: #262520;
+    color: #b8b2a0;
+  }
+  body.dark .toc-link:not(.is-pending) .ch-num {
+    background: #2c240d;
+    color: #f3d06b;
+    border-color: #6e5717;
+  }
+  body.dark .status {
+    background: #2c240d;
+    color: #f3d06b;
+    border-color: #6e5717;
+  }
+  body.dark .toc-link.is-pending .status {
+    background: transparent;
+    color: #9c9785;
+    border-color: #3c3a33;
+  }
+
+  @media (max-width: 540px) {
+    .wrap { padding: 0 14px 90px; }
+    h1 { font-size: 22px; }
+    .toc-link { padding: 11px 12px; gap: 10px; }
+    .ch-ru { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="head-top">
+      <div>
+        <span class="badge">Читалка · Оглавление</span>
+        <span class="sub">Роберт Антон Уилсон · Prometheus Rising</span>
+      </div>
+      <button class="pill" id="t-theme" type="button" title="Переключить тему (клавиша D)">🌙 Тёмная тема</button>
+    </div>
+    <h1>Восстающий Прометей</h1>
+    <div class="en-title">Prometheus Rising (2nd Edition, Hilaritas Press) — рабочий перевод с параллельным оригиналом</div>
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+
+  <ul class="toc-list" id="toc-list"></ul>
+</div>
+
+<script>
+const CHAPTERS = [
+  {
+    num: "01",
+    file: "prometheus_rising_ru-ch1.html",
+    title: "Думающий и Доказывающий",
+    note: "Включает благодарности, предисловие ко 2-му изданию, введение И. Регарди, предупреждение и упражнения"
+  },
+  {
+    num: "02",
+    file: "prometheus_rising_ru-ch2.html",
+    title: "Аппаратное и программное обеспечение: мозг и его программы",
+    note: "Включает упражнения и глоссарий"
+  },
+  { num: "03", file: "prometheus_rising_ru-ch3.html", title: "Биовыживательный контур" },
+  { num: "04", file: "prometheus_rising_ru-ch4.html", title: "Эмоционально-территориальный контур" },
+  { num: "05", file: "prometheus_rising_ru-ch5.html", title: "Как промыть мозги друзьям и поработить людей" },
+  { num: "06", file: "prometheus_rising_ru-ch6.html", title: "Семантический контур" },
+  { num: "07", file: "prometheus_rising_ru-ch7.html", title: "О диалектике" },
+  { num: "08", file: "prometheus_rising_ru-ch8.html", title: "Социосексуальный контур" },
+  { num: "09", file: "prometheus_rising_ru-ch9.html", title: "Секс в истории, или Религия как «секс в голове»" },
+  { num: "10", file: "prometheus_rising_ru-ch10.html", title: "Холистический нейросоматический контур" },
+  { num: "11", file: "prometheus_rising_ru-ch11.html", title: "«Тайна» левитации" },
+  { num: "12", file: "prometheus_rising_ru-ch12.html", title: "Коллективный нейрогенетический контур" },
+  { num: "13", file: "prometheus_rising_ru-ch13.html", title: "Эволюция на бегу" },
+  { num: "14", file: "prometheus_rising_ru-ch14.html", title: "Метапрограммирующий контур" },
+  { num: "15", file: "prometheus_rising_ru-ch15.html", title: "Разные модели и разные неразберихи" },
+  { num: "16", file: "prometheus_rising_ru-ch16.html", title: "Неквантовый нейроатомный контур" },
+  { num: "17", file: "prometheus_rising_ru-ch17.html", title: "Неквантовый — значит «везде и всегда»" },
+  { num: "18", file: "prometheus_rising_ru-ch18.html", title: "Ускорение эволюции" },
+  { num: "—",  file: "prometheus_rising_ru-afterword.html", title: "Послесловие: Пробуждение!" }
+];
+
+// Синхронизация темы с файлами глав
+function detectDark() {
+  try {
+    const legacy = localStorage.getItem("pr_reader_dark");
+    if (legacy === "1") return true;
+    if (legacy === "0") return false;
+    for (const k of ["pr_reader_state_ch2_v1", "pr_reader_state_v8_5"]) {
+      const raw = localStorage.getItem(k);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.dark === "boolean") return parsed.dark;
+      }
+    }
+  } catch (e) {}
+  return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+
+let isDark = detectDark();
+function applyTheme() {
+  document.body.classList.toggle("dark", isDark);
+  const btn = document.getElementById("t-theme");
+  btn.classList.toggle("on", isDark);
+  btn.textContent = isDark ? "☀️ Светлая тема" : "🌙 Тёмная тема";
+  try {
+    localStorage.setItem("pr_reader_dark", isDark ? "1" : "0");
+  } catch (e) {}
+}
+applyTheme();
+
+document.getElementById("t-theme").onclick = function() {
+  isDark = !isDark;
+  applyTheme();
+};
+document.addEventListener("keydown", function(e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === "d" || k === "в") {
+    isDark = !isDark;
+    applyTheme();
+  }
+});
+
+// Отрисовка списка и автопроверка файлов
+const listEl = document.getElementById("toc-list");
+const items = CHAPTERS.map(function(ch) {
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.className = "toc-link";
+  a.href = ch.file;
+
+  const noteHtml = ch.note ? '<span class="ch-note">' + ch.note + '</span>' : '';
+  a.innerHTML =
+    '<span class="ch-main">' +
+      '<span class="ch-num">' + ch.num + '</span>' +
+      '<span class="ch-titles">' +
+        '<span class="ch-ru">' + ch.title + '</span>' +
+        noteHtml +
+      '</span>' +
+    '</span>' +
+    '<span class="status">Читать →</span>';
+
+  li.appendChild(a);
+  listEl.appendChild(li);
+  return { ch: ch, link: a, badge: a.querySelector(".status") };
+});
+
+if (window.location.protocol.startsWith("http")) {
+  let readyCount = 0;
+  let checkedCount = 0;
+  items.forEach(async function(item) {
+    try {
+      const res = await fetch(item.ch.file, { method: "HEAD", cache: "no-store" });
+      if (res.ok) {
+        readyCount++;
+      } else {
+        item.link.classList.add("is-pending");
+        item.badge.textContent = "В работе";
+      }
+    } catch (e) {
+      item.link.classList.add("is-pending");
+      item.badge.textContent = "В работе";
+    } finally {
+      checkedCount++;
+      if (checkedCount === items.length) {
+        document.getElementById("progress-bar").textContent =
+          "Опубликовано разделов: " + readyCount + " из " + items.length;
+      }
+    }
+  });
+}
+</script>
+</body>
+</html>
